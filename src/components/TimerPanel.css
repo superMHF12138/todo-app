@@ -1,0 +1,45 @@
+.timer-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  margin-left: 34px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--input-bg);
+  border: none;
+}
+.timer-display {
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 1.3rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+  min-width: 100px;
+  text-align: center;
+  color: var(--text);
+}
+.timer-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+}
+.timer-btn:hover {
+  background: var(--accent-light);
+}
+.timer-btn.running {
+  background: rgba(255, 59, 48, 0.1);
+  color: var(--danger);
+}
+.timer-btn.running:hover {
+  background: rgba(255, 59, 48, 0.18);
+}

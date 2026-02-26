@@ -1,0 +1,57 @@
+.subtasks {
+  margin-top: 10px;
+  margin-left: 34px;
+  border-left: 2px solid var(--separator);
+  padding-left: 12px;
+}
+.subtask-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 0.85rem;
+}
+.subtask-item .task-checkbox { width: 18px; height: 18px; border-radius: 50%; font-size: 0.6rem; }
+.subtask-item.completed span { text-decoration: line-through; opacity: 0.4; }
+.subtask-item button {
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.75rem;
+  opacity: 0;
+  transition: var(--transition-fast);
+}
+.subtask-item:hover button { opacity: 1; }
+.subtask-add { display: flex; gap: 6px; margin-top: 6px; }
+.subtask-add input {
+  flex: 1;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 0.82rem;
+  outline: none;
+}
+.subtask-add input:focus {
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+.subtask-add button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 0.8rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition-fast);
+}
+.subtask-add button:hover {
+  background: rgba(0, 122, 255, 0.18);
+}
+
+@media (max-width: 600px) {
+  .subtask-item button { opacity: 1; }
+}

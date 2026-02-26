@@ -1,0 +1,177 @@
+/* Apple grouped list item */
+.task-item {
+  padding: 14px 16px;
+  margin-bottom: 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 0.5px solid var(--separator);
+  transition: var(--transition-fast);
+  cursor: grab;
+  animation: slideIn 0.25s ease;
+}
+.task-item:last-child {
+  border-bottom: none;
+}
+.task-item:hover {
+  background: var(--input-bg);
+}
+.task-item.dragging {
+  opacity: 0.5;
+  cursor: grabbing;
+}
+.task-item.drag-over {
+  border-top: 2px solid var(--accent);
+}
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  opacity: 0.4;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideOut {
+  from { opacity: 1; transform: translateX(0); max-height: 200px; }
+  to { opacity: 0; transform: translateX(30px); max-height: 0; padding: 0; margin: 0; }
+}
+.task-item.removing {
+  animation: slideOut 0.25s ease forwards;
+  overflow: hidden;
+}
+
+.task-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Apple Reminders-style circle checkbox */
+.task-checkbox {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--text-muted);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition-fast);
+  font-size: 0.7rem;
+  color: transparent;
+}
+.task-checkbox:hover {
+  border-color: var(--accent);
+}
+.task-checkbox.checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.task-content {
+  flex: 1;
+  min-width: 0;
+}
+.task-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  word-break: break-word;
+  transition: var(--transition-fast);
+}
+.task-title-edit {
+  width: 100%;
+  padding: 4px 8px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 0.95rem;
+  outline: none;
+}
+.task-title-edit:focus {
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.task-meta {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Apple pill badges */
+.tag {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+.tag-date {
+  background: var(--input-bg);
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+}
+.tag-date.overdue {
+  background: rgba(255, 59, 48, 0.1);
+  color: var(--danger);
+}
+.tag-timer {
+  background: var(--accent-light);
+  color: var(--accent);
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.5px;
+}
+.tag-timer.active {
+  animation: timerPulse 1.5s infinite;
+}
+@keyframes timerPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.task-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.task-actions button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+  opacity: 0;
+}
+.task-item:hover .task-actions button {
+  opacity: 1;
+}
+.task-actions button:hover {
+  background: var(--input-bg);
+  color: var(--text);
+}
+.task-actions .btn-delete:hover {
+  color: var(--danger);
+}
+
+.task-details {
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .task-actions button {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,139 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Backgrounds - Apple systemGroupedBackground */
+  --bg-primary: #F2F2F7;
+  --bg-elevated: #FFFFFF;
+  --bg-secondary: #E5E5EA;
+
+  /* Text hierarchy - Apple label colors */
+  --text: #000000;
+  --text-secondary: #3C3C43;
+  --text-muted: #8E8E93;
+
+  /* Inputs */
+  --input-bg: #EFEFF4;
+  --input-border: rgba(0, 0, 0, 0.06);
+
+  /* Accent - Apple systemBlue */
+  --accent: #007AFF;
+  --accent-hover: #0066D6;
+  --accent-light: rgba(0, 122, 255, 0.1);
+
+  /* Semantic - Apple system colors */
+  --danger: #FF3B30;
+  --success: #34C759;
+  --warning: #FF9500;
+
+  /* Priority */
+  --priority-high: #FF3B30;
+  --priority-medium: #FF9500;
+  --priority-low: #007AFF;
+
+  /* Category */
+  --cat-work: #007AFF;
+  --cat-personal: #AF52DE;
+  --cat-study: #34C759;
+  --cat-other: #8E8E93;
+
+  /* Surfaces */
+  --radius-lg: 12px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+  --radius-pill: 20px;
+
+  /* Shadows - Multi-layer Apple style */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 2px 8px rgba(0, 0, 0, 0.08), 0 20px 60px rgba(0, 0, 0, 0.1);
+
+  /* Borders */
+  --separator: rgba(60, 60, 67, 0.12);
+
+  /* Motion */
+  --transition: 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-fast: 0.15s ease;
+}
+
+[data-theme='dark'] {
+  --bg-primary: #000000;
+  --bg-elevated: #1C1C1E;
+  --bg-secondary: #2C2C2E;
+  --text: #FFFFFF;
+  --text-secondary: #EBEBF5;
+  --text-muted: #8E8E93;
+  --input-bg: rgba(118, 118, 128, 0.24);
+  --input-border: rgba(255, 255, 255, 0.08);
+  --separator: rgba(84, 84, 88, 0.65);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 2px 10px rgba(0, 0, 0, 0.4), 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-primary);
+  min-height: 100vh;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  /* iOS safe area for notch/dynamic island */
+  padding-top: max(24px, env(safe-area-inset-top));
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+
+/* Elevated surface - replaces glassmorphism */
+.glass {
+  background: var(--bg-elevated);
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+/* Icon buttons */
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--accent);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+}
+.icon-btn:hover {
+  background: var(--accent-light);
+}
+[data-theme='dark'] .icon-btn:hover {
+  background: rgba(0, 122, 255, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .app {
+    padding: 12px 8px;
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .timer-section {
+    margin-left: 0;
+  }
+  .notes-section {
+    margin-left: 0;
+  }
+}

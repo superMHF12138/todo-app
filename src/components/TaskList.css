@@ -1,0 +1,12 @@
+.task-list-wrapper {
+  min-height: 100px;
+}
+.task-list {
+  padding: 0 4px 8px;
+}
+.task-list-empty {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
